@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The 3D scene (`src/components/site/Scene3D.tsx`) is one fixed canvas layered between section backgrounds and section content; it is lazy-loaded client-side only through `SceneMount`. Why: three.js must never run during SSR, and the layering is what lets the model float behind text and cards.
+- Each page section is marked `data-stage`, and the model's pose per section lives in the `POSES_*` arrays in the same order. Why: adding or reordering a section without updating the poses desynchronises the scroll choreography.
+- Shop facts (hours, address, phone, reviews) live only in `src/lib/site-content.ts`. Why: one place to update when they change.
+- Photos and 3D models are hosted through `lovable-assets` pointers in `src/assets/`; models are CC0 and listed in `src/assets/models/CREDITS.md`.
