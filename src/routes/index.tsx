@@ -2,11 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Clock, MapPin, Phone, Star } from "lucide-react";
 import type { ReactNode } from "react";
 
-import facade from "@/assets/photos/facade.jpg.asset.json";
-import fraisier from "@/assets/photos/fraisier.jpg.asset.json";
-import pain from "@/assets/photos/pain.jpg.asset.json";
-import viennoiseries from "@/assets/photos/viennoiseries.jpg.asset.json";
-import vitrine from "@/assets/photos/vitrine.jpg.asset.json";
+import facade from "@/assets/photos/facade.jpg";
+import fraisier from "@/assets/photos/fraisier.jpg";
+import pain from "@/assets/photos/pain.jpg";
+import viennoiseries from "@/assets/photos/viennoiseries.jpg";
+import vitrine from "@/assets/photos/vitrine.jpg";
 import { Reveal } from "@/components/site/Reveal";
 import { SceneMount } from "@/components/site/SceneMount";
 import { TiltCard } from "@/components/site/TiltCard";
