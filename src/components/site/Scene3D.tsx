@@ -64,7 +64,7 @@ function poseAt(poses: Pose[], f: number): Pose {
 }
 
 function Croissant({ onReady }: { onReady: () => void }) {
-  const { scene } = useGLTF(croissantModel.url, false, true);
+  const { scene } = useGLTF(croissantModel, false, true);
   const group = useRef<THREE.Group>(null);
 
   // Clone normalisé : centré, 1 unité de large.
@@ -252,4 +252,4 @@ export default function Scene3D() {
   );
 }
 
-useGLTF.preload(croissantModel.url, false, true);
+useGLTF.preload(croissantModel, false, true);
