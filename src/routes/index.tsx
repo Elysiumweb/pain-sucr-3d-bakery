@@ -37,7 +37,7 @@ const showcase = [
     n: "01",
     name: "Les pains",
     text: "Levain naturel et farines de qualité. Campagne, complet, pain au roquefort, baguettes apéro… une vraie croûte qui craque.",
-    photo: pain.url,
+    photo: pain,
     alt: "Pain de campagne fariné à la croûte dorée",
     span: "md:col-span-7",
     ratio: "aspect-[4/5] md:aspect-[7/6]",
