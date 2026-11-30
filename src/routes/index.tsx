@@ -2,11 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Clock, MapPin, Phone, Star } from "lucide-react";
 import type { ReactNode } from "react";
 
-import facade from "@/assets/photos/facade.jpg";
-import fraisier from "@/assets/photos/fraisier.jpg";
-import pain from "@/assets/photos/pain.jpg";
-import viennoiseries from "@/assets/photos/viennoiseries.jpg";
-import vitrine from "@/assets/photos/vitrine.jpg";
+import facade from "@/assets/photos/facade.jpg.asset.json";
+import fraisier from "@/assets/photos/fraisier.jpg.asset.json";
+import pain from "@/assets/photos/pain.jpg.asset.json";
+import viennoiseries from "@/assets/photos/viennoiseries.jpg.asset.json";
+import vitrine from "@/assets/photos/vitrine.jpg.asset.json";
 import { Reveal } from "@/components/site/Reveal";
 import { SceneMount } from "@/components/site/SceneMount";
 import { TiltCard } from "@/components/site/TiltCard";
@@ -37,7 +37,7 @@ const showcase = [
     n: "01",
     name: "Les pains",
     text: "Levain naturel et farines de qualité. Campagne, complet, pain au roquefort, baguettes apéro… une vraie croûte qui craque.",
-    photo: pain,
+    photo: pain.url,
     alt: "Pain de campagne fariné à la croûte dorée",
     span: "md:col-span-7",
     ratio: "aspect-[4/5] md:aspect-[7/6]",
@@ -46,7 +46,7 @@ const showcase = [
     n: "02",
     name: "Les viennoiseries",
     text: "Croissants, pains au chocolat, pains suisses, torsades… dorés chaque matin.",
-    photo: viennoiseries,
+    photo: viennoiseries.url,
     alt: "Étal de viennoiseries dorées",
     span: "md:col-span-5",
     ratio: "aspect-[4/5] md:aspect-[5/6]",
@@ -55,7 +55,7 @@ const showcase = [
     n: "03",
     name: "Les pâtisseries",
     text: "Paris-Brest noisette-praliné, tarte au citron meringuée, fraisiers à la belle saison. Certaines créations sont sans gluten.",
-    photo: fraisier,
+    photo: fraisier.url,
     alt: "Tarte aux fraises fraîches sur son biscuit rouge",
     pos: "object-[50%_85%]",
     span: "md:col-span-5",
@@ -65,7 +65,7 @@ const showcase = [
     n: "04",
     name: "Le déjeuner",
     text: "Sandwichs généreux, paninis, burgers et formules avec viennoiserie ou pâtisserie, à emporter.",
-    photo: vitrine,
+    photo: vitrine.url,
     alt: "Vitrine de pâtisseries individuelles de la boutique",
     span: "md:col-span-7",
     ratio: "aspect-[4/5] md:aspect-[7/6]",
@@ -118,18 +118,10 @@ function Index() {
             Pain Sucré
           </a>
           <div className="hidden items-center gap-8 text-sm font-medium text-foreground/80 md:flex">
-            <a href="#maison" className="transition-colors hover:text-berry">
-              La maison
-            </a>
-            <a href="#vitrine" className="transition-colors hover:text-berry">
-              La vitrine
-            </a>
-            <a href="#avis" className="transition-colors hover:text-berry">
-              Avis
-            </a>
-            <a href="#infos" className="transition-colors hover:text-berry">
-              Horaires & accès
-            </a>
+            <a href="#maison" className="transition-colors hover:text-berry">La maison</a>
+            <a href="#vitrine" className="transition-colors hover:text-berry">La vitrine</a>
+            <a href="#avis" className="transition-colors hover:text-berry">Avis</a>
+            <a href="#infos" className="transition-colors hover:text-berry">Horaires & accès</a>
           </div>
           <Button asChild variant="pill" size="lg">
             <a href={shop.mapsHref} target="_blank" rel="noreferrer">
@@ -179,7 +171,9 @@ function Index() {
                   <span className="text-sm text-muted-foreground">/ 5</span>
                 </div>
                 <Stars className="mt-1" />
-                <p className="mt-1 text-xs text-muted-foreground">{shop.reviewCount} avis Google</p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {shop.reviewCount} avis Google
+                </p>
               </div>
               <p className="max-w-[11rem] text-sm leading-snug text-foreground/75">
                 <MapPin className="mb-1 size-4 text-berry" />
@@ -215,8 +209,8 @@ function Index() {
               <Reveal>
                 <p className="eyebrow text-berry">La maison</p>
                 <h2 className="display mt-5 text-5xl text-primary md:text-7xl">
-                  Une histoire de <em className="italic text-crust-deep">famille</em>, une signature
-                  : le fait-maison.
+                  Une histoire de <em className="italic text-crust-deep">famille</em>, une
+                  signature : le fait-maison.
                 </h2>
               </Reveal>
               <Reveal delay={120}>
@@ -226,8 +220,8 @@ function Index() {
                   Lignac. En 2022, la maison ouvre ses portes rue Sommeville, à Combs-la-Ville.
                 </p>
                 <p className="mt-5 max-w-xl text-lg leading-relaxed text-foreground/80">
-                  Ici, tout est fabriqué sur place avec des ingrédients de qualité, majoritairement
-                  français, et la vitrine change au fil des saisons.
+                  Ici, tout est fabriqué sur place avec des ingrédients de qualité,
+                  majoritairement français, et la vitrine change au fil des saisons.
                 </p>
               </Reveal>
 
@@ -295,17 +289,15 @@ function Index() {
         </Stage>
 
         {/* Avis */}
-        <Stage
-          id="avis"
-          bg="bg-cocoa bg-cocoa-glow"
-          className="px-5 py-28 text-cream md:px-10 md:py-44"
-        >
+        <Stage id="avis" bg="bg-cocoa bg-cocoa-glow" className="px-5 py-28 text-cream md:px-10 md:py-44">
           <div className="relative z-20 mx-auto max-w-7xl">
             <Reveal className="flex flex-col items-center text-center">
               <p className="eyebrow text-crust">Ils en parlent mieux que nous</p>
               <p className="display mt-6 text-[7rem] leading-none md:text-[13rem]">{shop.rating}</p>
               <Stars className="[&_svg]:size-6" />
-              <p className="mt-3 text-sm text-cream/70">sur 5 · {shop.reviewCount} avis Google</p>
+              <p className="mt-3 text-sm text-cream/70">
+                sur 5 · {shop.reviewCount} avis Google
+              </p>
             </Reveal>
 
             <div className="mt-16 grid gap-5 md:mt-24 md:grid-cols-2 md:gap-x-[26rem] md:gap-y-10">
@@ -364,7 +356,7 @@ function Index() {
                 <TiltCard className="rounded-[2rem] shadow-lift" max={6}>
                   <div className="overflow-hidden rounded-[2rem] bg-card">
                     <img
-                      src={facade}
+                      src={facade.url}
                       alt="La devanture de la boulangerie Pain Sucré, rue Sommeville"
                       loading="lazy"
                       className="aspect-[16/10] w-full object-cover"
