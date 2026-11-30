@@ -4,7 +4,7 @@ import { Component, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useSt
 import type { ReactNode } from "react";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import croissantModel from "@/assets/models/croissant.glb";
+import croissantModel from "@/assets/models/croissant.glb?url";
 
 /**
  * Pose du croissant pour chaque section marquée [data-stage], dans l'ordre de la page.
