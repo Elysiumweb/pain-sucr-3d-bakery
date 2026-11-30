@@ -15,11 +15,4 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
-  vite: {
-    server: {
-      // Local preview tooling (e.g. proxied sandboxes) can set ARENA_PREVIEW=1
-      // to serve the dev server under an arbitrary host. Unset in production.
-      allowedHosts: process.env.ARENA_PREVIEW ? true : undefined,
-    },
-  },
 });

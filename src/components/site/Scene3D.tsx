@@ -1,10 +1,10 @@
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Lightformer, Sparkles } from "@react-three/drei";
-import { Component, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Environment, Lightformer, Sparkles, useGLTF } from "@react-three/drei";
+import { Component, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { buildCroissant, seeded } from "./croissant";
+import croissantModel from "@/assets/models/croissant.glb.asset.json";
 
 /**
  * Pose du croissant pour chaque section marquée [data-stage], dans l'ordre de la page.
@@ -64,31 +64,32 @@ function poseAt(poses: Pose[], f: number): Pose {
 }
 
 function Croissant({ onReady }: { onReady: () => void }) {
+  const { scene } = useGLTF(croissantModel.url, false, true);
   const group = useRef<THREE.Group>(null);
 
-  // Modèle procédural normalisé : centré, 1 unité de large.
+  // Clone normalisé : centré, 1 unité de large.
   const { model, offset, unit } = useMemo(() => {
-    const built = buildCroissant();
-    const box = new THREE.Box3().setFromObject(built);
+    const clone = scene.clone(true);
+    const box = new THREE.Box3().setFromObject(clone);
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
     const k = 1 / Math.max(size.x, 0.0001);
-    return { model: built, offset: center.multiplyScalar(-k), unit: k };
-  }, []);
+    return { model: clone, offset: center.multiplyScalar(-k), unit: k };
+  }, [scene]);
+
+  useLayoutEffect(() => {
+    model.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const mat = mesh.material as THREE.MeshStandardMaterial;
+      mat.envMapIntensity = 1.15;
+      if (mat.normalScale) mat.normalScale.set(1.25, 1.25);
+    });
+  }, [model]);
 
   useEffect(() => {
     onReady();
-    return () => {
-      model.traverse((o) => {
-        const mesh = o as THREE.Mesh;
-        if (!mesh.isMesh) return;
-        mesh.geometry.dispose();
-        const mat = mesh.material as THREE.Material | THREE.Material[] | undefined;
-        if (Array.isArray(mat)) mat.forEach((m) => m.dispose());
-        else mat?.dispose();
-      });
-    };
-  }, [model, onReady]);
+  }, [onReady]);
 
   useFrame((state, delta) => {
     const g = group.current;
@@ -123,6 +124,18 @@ function Croissant({ onReady }: { onReady: () => void }) {
       <primitive object={model} position={offset} scale={unit} />
     </group>
   );
+}
+
+/** Générateur pseudo-aléatoire à graine fixe : mêmes cristaux à chaque visite. */
+function seeded(seed: number) {
+  let a = seed;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
 /** Morceaux de sucre qui flottent et défilent en parallaxe. */
@@ -221,45 +234,14 @@ export default function Scene3D() {
           <directionalLight position={[4, 6, 6]} intensity={2.6} color="#ffe2b8" />
           <directionalLight position={[-6, -2, 3]} intensity={0.7} color="#ffd0c0" />
           <Environment resolution={256}>
-            <Lightformer
-              intensity={2.4}
-              color="#fff3df"
-              position={[0, 6, 2]}
-              scale={[12, 12, 1]}
-              rotation-x={Math.PI / 2}
-            />
-            <Lightformer
-              intensity={1.6}
-              color="#ffc98a"
-              position={[-6, 1, 2]}
-              rotation-y={Math.PI / 2}
-              scale={[14, 4, 1]}
-            />
-            <Lightformer
-              intensity={1.2}
-              color="#fff"
-              position={[6, 0, 3]}
-              rotation-y={-Math.PI / 2}
-              scale={[14, 3, 1]}
-            />
-            <Lightformer
-              intensity={0.6}
-              color="#d98a4a"
-              position={[0, -5, 0]}
-              rotation-x={-Math.PI / 2}
-              scale={[12, 12, 1]}
-            />
+            <Lightformer intensity={2.4} color="#fff3df" position={[0, 6, 2]} scale={[12, 12, 1]} rotation-x={Math.PI / 2} />
+            <Lightformer intensity={1.6} color="#ffc98a" position={[-6, 1, 2]} rotation-y={Math.PI / 2} scale={[14, 4, 1]} />
+            <Lightformer intensity={1.2} color="#fff" position={[6, 0, 3]} rotation-y={-Math.PI / 2} scale={[14, 3, 1]} />
+            <Lightformer intensity={0.6} color="#d98a4a" position={[0, -5, 0]} rotation-x={-Math.PI / 2} scale={[12, 12, 1]} />
           </Environment>
 
           <SugarCubes />
-          <Sparkles
-            count={70}
-            scale={[16, 9, 6]}
-            size={2.6}
-            speed={0.25}
-            opacity={0.6}
-            color="#d9a24a"
-          />
+          <Sparkles count={70} scale={[16, 9, 6]} size={2.6} speed={0.25} opacity={0.6} color="#d9a24a" />
 
           <Suspense fallback={null}>
             <Croissant onReady={markReady} />
@@ -269,3 +251,5 @@ export default function Scene3D() {
     </div>
   );
 }
+
+useGLTF.preload(croissantModel.url, false, true);
