@@ -356,7 +356,7 @@ function Index() {
                 <TiltCard className="rounded-[2rem] shadow-lift" max={6}>
                   <div className="overflow-hidden rounded-[2rem] bg-card">
                     <img
-                      src={facade.url}
+                      src={facade}
                       alt="La devanture de la boulangerie Pain Sucré, rue Sommeville"
                       loading="lazy"
                       className="aspect-[16/10] w-full object-cover"
